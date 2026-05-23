@@ -1,0 +1,7 @@
+interface:
+  display_name: "TYUT 结课论文"
+  short_description: "按太原理工大学课程论文模板生成结课论文DOCX文稿"
+  default_prompt: "Use $tyut-course-paper to generate a polished Chinese course-final paper DOCX from my topic, optional draft, and template requirements."
+
+policy:
+  allow_implicit_invocation: true
