@@ -1,6 +1,6 @@
 # TYUT Course Paper Skill
 
-一个用于生成太原理工大学课程论文/结课论文 DOCX 文稿的 Codex skill。
+一个用于生成太原理工大学课程论文/结课论文 DOCX 文稿的通用 agent 资源包。它可以作为 Codex skill 使用，也可以被 Claude Code、Cursor、Windsurf、ChatGPT Agent 等其他 agent 读取并调用脚本使用。
 
 它适合这些场景：
 
@@ -26,7 +26,15 @@
   - writing from only a topic
   - making prose less generic and less “AI-like”
 
-## Install
+## Ways To Use
+
+You can use this repository in three ways:
+
+- **Codex skill**: install it under `~/.codex/skills/tyut-course-paper`, then invoke `$tyut-course-paper`.
+- **Other agents**: ask the agent to read `AGENTS.md`, then generate a content JSON and run the builder script.
+- **Plain Python script**: write a JSON file yourself and run `scripts/build_tyut_course_paper.py`.
+
+## Install For Codex
 
 Clone or download this repository, then place the folder under your Codex skills directory.
 
@@ -50,7 +58,7 @@ If you download the ZIP from GitHub, unzip it and make sure the folder layout lo
 
 Restart Codex or open a new conversation if the skill does not appear immediately.
 
-## Use In Codex
+## Use With Codex
 
 You can invoke the skill directly:
 
@@ -69,6 +77,21 @@ Without a draft:
 ```text
 用 $tyut-course-paper，主题是“数字人文视域下经典文学 IP 的沉浸式活化”，帮我生成一篇大一课程论文 docx。
 ```
+
+## Use With Other Agents
+
+This repository includes [AGENTS.md](AGENTS.md), a tool-neutral instruction file for coding agents and desktop agents.
+
+For Claude Code, Cursor, Windsurf, ChatGPT Agent, or other agents, use a prompt like:
+
+```text
+请阅读这个仓库的 AGENTS.md、README.md 和 SKILL.md。
+根据我的主题生成 content.json，然后运行 scripts/build_tyut_course_paper.py 输出 docx。
+主题：短视频语境下经典文学传播
+要求：3000 字左右，不要太像 AI，保留课程论文格式。
+```
+
+If the agent cannot execute commands, ask it to produce the `content.json` first. You can then run the script manually.
 
 ## Use The Builder Script Directly
 
@@ -126,6 +149,7 @@ Minimal shape:
 ```text
 .
 ├── SKILL.md
+├── AGENTS.md
 ├── README.md
 ├── LICENSE
 ├── agents/
